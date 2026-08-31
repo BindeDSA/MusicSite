@@ -1,0 +1,921 @@
+/* ==========================================================================
+   ORGANIC COMPONENTS STYLING
+   Bio narrative, lyrical technicality pillars, album sleeves, external hub
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   BIO SECTION & ARTIST HERO
+   -------------------------------------------------------------------------- */
+.organic-bio-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+
+.bio-hero-organic {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 3rem;
+  align-items: center;
+  background: var(--bg-organic-card);
+  border: 1px solid var(--border-organic);
+  border-radius: var(--radius-organic-lg);
+  padding: 2.8rem;
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+  position: relative;
+}
+
+.bio-photo-frame {
+  position: relative;
+  border-radius: var(--radius-organic-md);
+  overflow: hidden;
+  aspect-ratio: 1 / 1.15;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
+  background: #141720;
+}
+
+.bio-organic-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.bio-photo-frame:hover .bio-organic-img {
+  transform: scale(1.04);
+}
+
+.photo-organic-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 65%, rgba(10, 11, 14, 0.75) 100%);
+  pointer-events: none;
+}
+
+.organic-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(10, 11, 14, 0.82);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(217, 119, 69, 0.4);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pulse-amber {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-amber);
+  box-shadow: 0 0 10px var(--accent-amber);
+  animation: pulseAmber 2s infinite ease-in-out;
+}
+
+@keyframes pulseAmber {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.75); }
+}
+
+.bio-header-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.organic-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--accent-terracotta);
+  margin-bottom: 0.4rem;
+}
+
+.artist-title-large {
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--text-cream);
+  margin-bottom: 0.2rem;
+}
+
+.artist-aka {
+  font-size: 1.15rem;
+  color: var(--accent-amber);
+  margin-bottom: 1rem;
+}
+
+.hero-tagline {
+  color: var(--text-sand);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin-bottom: 1.8rem;
+  max-width: 580px;
+}
+
+.hero-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 1.8rem;
+}
+
+.organic-socials-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.organic-pill-link {
+  background: rgba(245, 240, 234, 0.05);
+  border: 1px solid var(--border-organic);
+  color: var(--text-sand);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+body.light-mode .organic-pill-link {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.organic-pill-link:hover,
+.organic-pill-link.highlight {
+  color: var(--text-cream);
+  background: rgba(217, 119, 69, 0.18);
+  border-color: var(--accent-terracotta);
+  transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   LYRICAL TECHNICALITY PILLARS
+   -------------------------------------------------------------------------- */
+.philosophy-banner {
+  background: var(--bg-organic-card);
+  border: 1px solid var(--border-organic);
+  border-radius: var(--radius-organic-lg);
+  padding: 2.5rem;
+  backdrop-filter: blur(24px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.philosophy-heading {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text-cream);
+  margin-bottom: 0.6rem;
+}
+
+.philosophy-subtitle {
+  color: var(--text-sand);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.pillar-card {
+  background: rgba(245, 240, 234, 0.03);
+  border: 1px solid var(--border-organic);
+  border-radius: var(--radius-organic-md);
+  padding: 1.6rem;
+  transition: var(--transition);
+}
+
+body.light-mode .pillar-card {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.pillar-card:hover {
+  border-color: var(--accent-terracotta);
+  transform: translateY(-4px);
+}
+
+.pillar-num {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--accent-terracotta);
+  margin-bottom: 0.4rem;
+}
+
+.pillar-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--text-cream);
+  margin-bottom: 0.6rem;
+}
+
+.pillar-desc {
+  font-size: 0.9rem;
+  color: var(--text-sand);
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------------------
+   NARRATIVE FLOW & ASIDES
+   -------------------------------------------------------------------------- */
+.bio-narrative-flow {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 3rem;
+  align-items: start;
+}
+
+.narrative-main {
+  background: var(--bg-organic-card);
+  border: 1px solid var(--border-organic);
+  border-radius: var(--radius-organic-lg);
+  padding: 2.8rem;
+  backdrop-filter: blur(24px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+.narrative-heading {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text-cream);
+  margin-bottom: 1rem;
+}
+
+.narrative-lead {
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--text-cream);
+  line-height: 1.65;
+  margin-bottom: 1.4rem;
+}
+
+.narrative-p {
+  color: var(--text-sand);
+  font-size: 1.02rem;
+  line-height: 1.8;
+  margin-bottom: 1.4rem;
+}
+
+.organic-quote-sleeve {
+  background: linear-gradient(135deg, rgba(217, 119, 69, 0.12), rgba(229, 169, 60, 0.08));
+  border-left: 4px solid var(--accent-terracotta);
+  border-radius: 0 var(--radius-organic-md) var(--radius-organic-md) 0;
+  padding: 1.6rem 2rem;
+  margin: 2.2rem 0;
+}
+
+.organic-quote-text {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--text-cream);
+  line-height: 1.5;
+  margin-bottom: 0.5rem;
+}
+
+.organic-quote-author {
+  font-size: 0.85rem;
+  color: var(--accent-amber);
+  font-style: normal;
+  display: block;
+}
+
+.organic-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  margin-top: 2rem;
+}
+
+.organic-metric-card {
+  background: rgba(245, 240, 234, 0.03);
+  border: 1px solid var(--border-organic);
+  border-radius: var(--radius-organic-md);
+  padding: 1.2rem;
+  text-align: center;
+}
+
+body.light-mode .organic-metric-card {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.metric-num {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent-terracotta), var(--accent-amber));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: block;
+}
+
+.metric-title {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-cream);
+  margin-top: 0.2rem;
+  display: block;
+}
+
+.metric-desc {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  display: block;
+}
+
+/* Photography Asides */
+.narrative-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  position: sticky;
+  top: 90px;
+}
+
+.aside-image-card {
+  background: var(--bg-organic-card);
+  border: 1px solid var(--border-organic);
+  border-radius: var(--radius-organic-md);
+  padding: 1rem;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+  transform: rotate(-1.5deg);
+  transition: var(--transition);
+}
+
+.aside-image-card.secondary {
+  transform: rotate(1.8deg);
+}
+
+.aside-image-card:hover {
+  transform: rotate(0deg) translateY(-4px);
+  border-color: var(--accent-terracotta);
+}
+
+.aside-img {
+  width: 100%;
+  border-radius: 16px 8px 18px 10px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.aside-caption {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-sand);
+  font-weight: 600;
+  text-align: center;
+  margin-top: 0.8rem;
+}
+
+/* --------------------------------------------------------------------------
+   ORGANIC ALBUM SLEEVES & TRACKS
+   -------------------------------------------------------------------------- */
+.albums-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+
+.organic-album-sleeve {
+  background: var(--bg-organic-card);
+  border: 1px solid var(--border-organic);
+  border-radius: var(--radius-organic-lg);
+  padding: 2.5rem;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 2.8rem;
+  align-items: start;
+  backdrop-filter: blur(24px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4);
+  transition: var(--transition);
+}
+
+.organic-album-sleeve:hover {
+  border-color: var(--border-organic-glow);
+  transform: translateY(-4px);
+}
+
+.sleeve-cover-area {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-organic-md);
+  overflow: hidden;
+  background: #141722;
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.5);
+}
+
+.sleeve-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.organic-album-sleeve:hover .sleeve-img {
+  transform: scale(1.05);
+}
+
+.sleeve-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(10, 11, 14, 0.85);
+  border: 1px solid var(--border-organic);
+  color: var(--accent-amber);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+}
+
+.sleeve-play-fab {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-terracotta), var(--accent-amber));
+  color: #000;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(217, 119, 69, 0.6);
+  transition: var(--transition);
+}
+
+.sleeve-play-fab:hover {
+  transform: scale(1.1);
+}
+
+.sleeve-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.sleeve-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.8rem;
+}
+
+.sleeve-sub {
+  font-size: 0.85rem;
+  color: var(--accent-terracotta);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.sleeve-title {
+  font-family: var(--font-display);
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--text-cream);
+}
+
+.youtube-stream-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 0, 51, 0.15);
+  border: 1px solid rgba(255, 0, 51, 0.35);
+  color: #ff5566;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: var(--transition);
+}
+
+.youtube-stream-btn:hover {
+  background: rgba(255, 0, 51, 0.3);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.sleeve-desc {
+  color: var(--text-sand);
+  font-size: 1rem;
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
+}
+
+.sleeve-tracklist {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border-organic);
+  border-radius: var(--radius-organic-md);
+  padding: 1.2rem;
+}
+
+body.light-mode .sleeve-tracklist {
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.tracklist-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: var(--accent-amber);
+  margin-bottom: 0.8rem;
+}
+
+.tracklist-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.track-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--text-sand);
+}
+
+.track-item:hover {
+  background: rgba(245, 240, 234, 0.08);
+  color: var(--text-cream);
+}
+
+body.light-mode .track-item:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.track-item.active-playing {
+  background: rgba(217, 119, 69, 0.2);
+  color: var(--accent-amber);
+  border-left: 3px solid var(--accent-terracotta);
+}
+
+.track-info-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.track-number {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  width: 18px;
+}
+
+.track-play-glyph {
+  font-size: 0.75rem;
+  display: none;
+  color: var(--accent-terracotta);
+}
+
+.track-item:hover .track-number { display: none; }
+.track-item:hover .track-play-glyph { display: inline-block; }
+
+.track-heading {
+  font-weight: 700;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+
+.track-info-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.track-rhyme-tag {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  background: rgba(245, 240, 234, 0.04);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.track-time {
+  font-size: 0.82rem;
+  color: var(--text-sand);
+}
+
+.track-yt-link {
+  color: var(--accent-terracotta);
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(217, 119, 69, 0.3);
+}
+
+.track-yt-link:hover {
+  background: var(--accent-terracotta);
+  color: #000;
+}
+
+/* --------------------------------------------------------------------------
+   NEW PAGE: EXTERNAL STREAMING & MUSIC HUB
+   -------------------------------------------------------------------------- */
+.external-hub-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.platform-cards-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.8rem;
+}
+
+.platform-card {
+  background: var(--bg-organic-card);
+  border: 1px solid var(--border-organic);
+  border-radius: var(--radius-organic-md);
+  padding: 2rem;
+  backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+  transition: var(--transition);
+}
+
+.platform-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--accent-terracotta);
+}
+
+.platform-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.2rem;
+}
+
+.platform-icon {
+  font-size: 2.2rem;
+}
+
+.platform-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(217, 119, 69, 0.18);
+  color: var(--accent-amber);
+  border: 1px solid rgba(217, 119, 69, 0.3);
+}
+
+.platform-name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-cream);
+  margin-bottom: 0.4rem;
+}
+
+.platform-desc {
+  color: var(--text-sand);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 1.8rem;
+}
+
+.platform-link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.platform-link-btn.youtube {
+  background: rgba(255, 0, 51, 0.2);
+  color: #ff5566;
+  border: 1px solid rgba(255, 0, 51, 0.4);
+}
+.platform-link-btn.youtube:hover {
+  background: #ff0033;
+  color: #fff;
+}
+
+.platform-link-btn.soundcloud {
+  background: rgba(255, 85, 0, 0.2);
+  color: #ff7733;
+  border: 1px solid rgba(255, 85, 0, 0.4);
+}
+.platform-link-btn.soundcloud:hover {
+  background: #ff5500;
+  color: #fff;
+}
+
+.platform-link-btn.bandlab {
+  background: rgba(0, 210, 190, 0.2);
+  color: #00d2be;
+  border: 1px solid rgba(0, 210, 190, 0.4);
+}
+.platform-link-btn.bandlab:hover {
+  background: #00d2be;
+  color: #000;
+}
+
+.external-catalog-card {
+  background: var(--bg-organic-card);
+  border: 1px solid var(--border-organic);
+  border-radius: var(--radius-organic-lg);
+  padding: 2.5rem;
+}
+
+.external-catalog-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--text-cream);
+  margin-bottom: 0.4rem;
+}
+
+.external-catalog-sub {
+  color: var(--text-sand);
+  font-size: 0.95rem;
+  margin-bottom: 1.8rem;
+}
+
+.external-tracks-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.external-track-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: rgba(245, 240, 234, 0.03);
+  border: 1px solid var(--border-organic);
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  color: var(--text-cream);
+  transition: var(--transition);
+}
+
+body.light-mode .external-track-row {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.external-track-row:hover {
+  background: rgba(217, 119, 69, 0.15);
+  border-color: var(--accent-terracotta);
+  transform: translateX(4px);
+}
+
+.ext-track-name {
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.ext-platform-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: rgba(245, 240, 234, 0.08);
+  color: var(--accent-amber);
+}
+
+/* --------------------------------------------------------------------------
+   LYRICS DRAWER
+   -------------------------------------------------------------------------- */
+.lyrics-sync-drawer {
+  position: fixed;
+  bottom: calc(var(--player-height) + 12px);
+  right: 24px;
+  width: 380px;
+  max-height: 420px;
+  background: rgba(14, 16, 22, 0.96);
+  border: 1px solid var(--border-organic-glow);
+  border-radius: var(--radius-organic-md);
+  backdrop-filter: blur(24px);
+  padding: 1.5rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+  z-index: 210;
+  transform: translateY(120%);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+body.light-mode .lyrics-sync-drawer {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.lyrics-sync-drawer.open {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lyrics-header {
+  border-bottom: 1px solid var(--border-organic);
+  padding-bottom: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.lyric-track-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.1rem;
+  color: var(--text-cream);
+  display: block;
+}
+
+.lyric-rhymes-badge {
+  font-size: 0.75rem;
+  color: var(--accent-amber);
+  font-weight: 600;
+}
+
+.lyrics-scroll {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-right: 6px;
+}
+
+.lyric-line {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  transition: var(--transition);
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+
+.lyric-line.current {
+  color: var(--text-cream);
+  background: rgba(217, 119, 69, 0.2);
+  border-left: 3px solid var(--accent-terracotta);
+  font-weight: 700;
+  transform: translateX(4px);
+}
+
+.no-lyrics-msg {
+  text-align: center;
+  color: var(--text-sand);
+  padding: 2rem 0;
+}
+
+.rhyme-tag {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--accent-amber);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .bio-hero-organic { grid-template-columns: 1fr; }
+  .bio-narrative-flow { grid-template-columns: 1fr; }
+  .organic-album-sleeve { grid-template-columns: 1fr; }
+  .narrative-aside { position: static; }
+  .lyrics-sync-drawer { width: calc(100vw - 32px); right: 16px; }
+}
